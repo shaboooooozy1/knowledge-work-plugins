@@ -16,9 +16,11 @@ jobs:
     steps:
       # pull_request_target: checks out the BASE repo (trusted), so the allowlist + shared
       # script below are this repo's versions, never the fork's.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Close PR unless author is a member or the PR is an in-scope external contribution
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const author = context.payload.pull_request.user.login;
