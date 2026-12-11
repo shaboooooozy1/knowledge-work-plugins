@@ -37,10 +37,22 @@ echo "marketplace.json OK ($(jq '.plugins|length' .claude-plugin/marketplace.jso
 # allotropy needs a native pandas wheel; pandas is not built from source here,
 # so we use uv to provision a pinned Python 3.11 interpreter (pandas 2.2.x has
 # no cp312 wheel) and a project-local virtualenv.
+#
+# uv is installed from a pinned release, and the installer script is checked
+# against a known SHA-256 before it runs (the installer in turn verifies the uv
+# binary it downloads against checksums embedded in it). To upgrade, bump
+# UV_VERSION and set UV_INSTALLER_SHA256 to the sha256sum of
+# https://astral.sh/uv/<version>/install.sh.
+UV_VERSION="0.13.14"
+UV_INSTALLER_SHA256="ff643032562f2ad4a85b0553e8c00193521b244b8dfbabaa8b10d4a02b8969b7"
 log "Setting up Python 3.11 virtualenv (.venv) for bio-research scripts"
 export PATH="$HOME/.local/bin:$PATH"
 if ! command -v uv >/dev/null 2>&1; then
-  curl -LsSf https://astral.sh/uv/install.sh | sh
+  uv_installer="$(mktemp)"
+  curl -LsSf -o "$uv_installer" "https://astral.sh/uv/${UV_VERSION}/install.sh"
+  echo "${UV_INSTALLER_SHA256}  ${uv_installer}" | sha256sum -c -
+  sh "$uv_installer"
+  rm -f "$uv_installer"
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
