@@ -2,7 +2,7 @@
   "mcpServers": {
     "pdf": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-pdf", "--stdio"]
+      "args": ["-y", "@modelcontextprotocol/server-pdf@2.0.4", "--stdio"]
     }
   }
 }
